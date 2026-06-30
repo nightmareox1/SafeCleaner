@@ -48,34 +48,13 @@ To build SafeCleaner locally from source, you need **.NET 8 SDK** installed.
 
 ---
 
-## 🧪 Running Tests
-
-SafeCleaner has a dedicated unit test suite:
-```bash
-dotnet test
-```
-
----
-
 ## 🚀 Installation & Usage
 
 You can run the application directly from the built release binaries:
 1. Download the latest release package from the [Releases](https://github.com/placeholder/safecleaner/releases) page.
-2. Extract the portable ZIP version, or run the installer to set up the app on your computer.
+2. Extract the portable ZIP version and run the SafeCleaner.exe
 3. Open the app and click **Start Analysis** to discover cleanable files.
 4. Review category details and click **Clean Now** to recover disk space safely.
-
----
-
-## 🗺️ Roadmap
-
-- [x] Modern Windows 11 sidebar layout
-- [x] Whitelisted scan targets (Temp files, browser cache, shader cache)
-- [x] Disk Space Analyzer
-- [x] Startup Apps Manager
-- [ ] Large File Finder
-- [ ] Duplicate File Finder
-- [ ] Inno Setup automated installer script
 
 ---
 
