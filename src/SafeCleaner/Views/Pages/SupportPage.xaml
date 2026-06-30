@@ -1,0 +1,120 @@
+<Page x:Class="SafeCleaner.Views.Pages.SupportPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="Support"
+      Loaded="Page_Loaded">
+
+    <Page.Resources>
+        <Style x:Key="SupportCardBorder" TargetType="Border">
+            <Setter Property="Background" Value="#161B22" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="32,28" />
+            <Setter Property="BorderBrush" Value="#21262D" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Width" Value="560" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="SecondaryLinkButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Padding" Value="16,10" />
+            <Setter Property="Margin" Value="4,0" />
+            <Setter Property="Background" Value="#1A1F2E" />
+            <Setter Property="BorderBrush" Value="#2A2F3E" />
+        </Style>
+    </Page.Resources>
+
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Border Style="{StaticResource SupportCardBorder}">
+            <StackPanel HorizontalAlignment="Center">
+                
+                <!-- Heart Icon Header -->
+                <Border Width="64" Height="64" CornerRadius="32"
+                        Background="#2B1A24" HorizontalAlignment="Center" Margin="0,0,0,16">
+                    <ui:SymbolIcon Symbol="Heart24" FontSize="28" Foreground="#EC4899" HorizontalAlignment="Center" />
+                </Border>
+
+                <!-- Title & Subtitle -->
+                <TextBlock Text="Support SafeCleaner" FontSize="26" FontWeight="Bold"
+                           Foreground="#E6EDF3" HorizontalAlignment="Center" Margin="0,0,0,6" />
+                <TextBlock Text="SafeCleaner is completely free and open source."
+                           Foreground="#8B949E" FontSize="14" HorizontalAlignment="Center" Margin="0,0,0,24" />
+
+                <!-- Description Text -->
+                <TextBlock Foreground="#8B949E" FontSize="13" TextAlignment="Center" TextWrapping="Wrap" LineHeight="20" Margin="0,0,0,28">
+                    If SafeCleaner has helped you free up disk space and you would like to support future development, consider making a donation.
+                    <LineBreak /><LineBreak />
+                    Your support helps maintain the project and fund future improvements.
+                </TextBlock>
+
+                <!-- Primary PayPal Button -->
+                <Button Command="{Binding DonateCommand}"
+                        Width="280" Padding="0,14" Height="48"
+                        HorizontalAlignment="Center"
+                        Foreground="White" Cursor="Hand" Margin="0,0,0,32">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                            <Setter Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#2563EB" Offset="0" />
+                                        <GradientStop Color="#1D4ED8" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}"
+                                                CornerRadius="8"
+                                                BorderThickness="0">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="Heart24" Margin="0,0,10,0" Foreground="#FF8080" />
+                        <TextBlock Text="Donate with PayPal" FontSize="15" FontWeight="SemiBold" />
+                    </StackPanel>
+                </Button>
+
+                <Separator Background="#21262D" Margin="0,0,0,24" />
+
+                <!-- Secondary Link Buttons -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Style="{StaticResource SecondaryLinkButton}"
+                            Command="{Binding OpenGithubCommand}"
+                            IsEnabled="{Binding IsGithubEnabled}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Code24" Margin="0,0,6,0" />
+                            <TextBlock Text="GitHub Repository" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource SecondaryLinkButton}"
+                            Command="{Binding OpenBugReportCommand}"
+                            IsEnabled="{Binding IsBugReportEnabled}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Alert24" Margin="0,0,6,0" />
+                            <TextBlock Text="Report a Bug" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button Style="{StaticResource SecondaryLinkButton}"
+                            Command="{Binding OpenFeatureSuggestCommand}"
+                            IsEnabled="{Binding IsFeatureSuggestEnabled}">
+                        <StackPanel Orientation="Horizontal">
+                            <ui:SymbolIcon Symbol="Lightbulb24" Margin="0,0,6,0" />
+                            <TextBlock Text="Suggest a Feature" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

@@ -1,0 +1,53 @@
+## Visual Studio / dotnet core gitignore
+## https://raw.githubusercontent.com/github/gitignore/main/VisualStudio.gitignore
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+[Tt]mp/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Mono Auto Generated Files
+mono_crash.*
+
+# ASTA XML Serialization Files
+*_ASTA_export.xml
+
+# Visual Studio 2015/2017/2019/2022 cache directories
+.vs/
+.vs-code/
+
+# NuGet Packages
+*.nupkg
+# The packages folder can be ignored because of Package Restore
+**/packages/
+# except build/, template/, tools/ inside packages folder
+!**/packages/build/
+!**/packages/template/
+!**/packages/tools/
+
+# Rider IDE
+.idea/
+
+# Local configuration files
+appsettings.Development.json
+*.local.json
+
+# Backup/Disaster Recovery
+*.bak
+*.tmp
+*.log
+*.err
+
+# Windows files
+Thumbs.db
+ehthumbs.db
+Desktop.ini

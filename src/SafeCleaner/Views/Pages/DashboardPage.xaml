@@ -1,0 +1,184 @@
+<Page x:Class="SafeCleaner.Views.Pages.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:converters="clr-namespace:SafeCleaner.Converters"
+      Title="Dashboard"
+      Loaded="Page_Loaded">
+
+    <Page.Resources>
+        <converters:FileSizeConverter x:Key="FileSizeConverter" />
+
+        <Style x:Key="StatCardBorder" TargetType="Border">
+            <Setter Property="Background" Value="#1A1F2E" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="20,16" />
+            <Setter Property="BorderBrush" Value="#2A2F3E" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+
+        <Style x:Key="CategoryCardBorder" TargetType="Border">
+            <Setter Property="Background" Value="#161B22" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="16,14" />
+            <Setter Property="BorderBrush" Value="#21262D" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Margin" Value="4" />
+        </Style>
+
+        <Style x:Key="StatLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#8B949E" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+
+        <Style x:Key="StatValue" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#E6EDF3" />
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="32,24">
+        <StackPanel MaxWidth="900">
+
+            <!-- Page Title -->
+            <TextBlock Text="Dashboard" FontSize="28" FontWeight="Bold" Foreground="#E6EDF3" Margin="0,0,0,8" />
+            <TextBlock Text="System storage overview and quick actions" Foreground="#8B949E" FontSize="14" Margin="0,0,0,24" />
+
+            <!-- Storage Overview Cards -->
+            <UniformGrid Rows="1" Columns="3" Margin="0,0,0,24">
+                <Border Style="{StaticResource StatCardBorder}" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource StatLabel}" Text="TOTAL STORAGE" />
+                        <TextBlock Style="{StaticResource StatValue}" Text="{Binding TotalStorage}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCardBorder}" Margin="4,0">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource StatLabel}" Text="USED STORAGE" />
+                        <TextBlock Style="{StaticResource StatValue}" Text="{Binding UsedStorage}" Margin="0,4,0,0" />
+                        <ProgressBar Value="{Binding UsedPercentage}" Maximum="100" Height="4" Margin="0,8,0,0"
+                                     Foreground="#3B82F6" Background="#1E293B" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StatCardBorder}" Margin="8,0,0,0">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource StatLabel}" Text="FREE STORAGE" />
+                        <TextBlock Style="{StaticResource StatValue}" Text="{Binding FreeStorage}" Foreground="#10B981" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Summary Row -->
+            <Border Style="{StaticResource StatCardBorder}" Margin="0,0,0,24">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Style="{StaticResource StatLabel}" Text="TOTAL RECOVERED (ALL TIME)" />
+                        <TextBlock Style="{StaticResource StatValue}" Text="{Binding TotalRecoveredAllTime}" Foreground="#3B82F6" Margin="0,4,0,0" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="40,0">
+                        <TextBlock Style="{StaticResource StatLabel}" Text="TOTAL SCANS" />
+                        <TextBlock Style="{StaticResource StatValue}" Text="{Binding TotalScans}" Margin="0,4,0,0" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Style="{StaticResource StatLabel}" Text="LAST CLEANUP" />
+                        <TextBlock Style="{StaticResource StatValue}" Text="{Binding LastCleanupDate}" FontSize="16" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Cleanup Categories Header -->
+            <TextBlock Text="Cleanup Categories" FontSize="18" FontWeight="SemiBold" Foreground="#E6EDF3" Margin="0,0,0,12" />
+
+            <!-- Category Cards Grid -->
+            <UniformGrid Columns="3" Margin="0,0,0,24">
+                <Border Style="{StaticResource CategoryCardBorder}">
+                    <StackPanel>
+                        <ui:SymbolIcon Symbol="Delete24" FontSize="20" Foreground="#3B82F6" />
+                        <TextBlock Text="Temporary Files" Foreground="#E6EDF3" FontSize="13" FontWeight="Medium" Margin="0,6,0,0" />
+                        <TextBlock Text="User &amp; system temp" Foreground="#8B949E" FontSize="11" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CategoryCardBorder}">
+                    <StackPanel>
+                        <ui:SymbolIcon Symbol="Window24" FontSize="20" Foreground="#3B82F6" />
+                        <TextBlock Text="Windows Temp" Foreground="#E6EDF3" FontSize="13" FontWeight="Medium" Margin="0,6,0,0" />
+                        <TextBlock Text="System temporary files" Foreground="#8B949E" FontSize="11" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CategoryCardBorder}">
+                    <StackPanel>
+                        <ui:SymbolIcon Symbol="Delete24" FontSize="20" Foreground="#F59E0B" />
+                        <TextBlock Text="Recycle Bin" Foreground="#E6EDF3" FontSize="13" FontWeight="Medium" Margin="0,6,0,0" />
+                        <TextBlock Text="Deleted files" Foreground="#8B949E" FontSize="11" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CategoryCardBorder}">
+                    <StackPanel>
+                        <ui:SymbolIcon Symbol="Image24" FontSize="20" Foreground="#8B5CF6" />
+                        <TextBlock Text="Thumbnail Cache" Foreground="#E6EDF3" FontSize="13" FontWeight="Medium" Margin="0,6,0,0" />
+                        <TextBlock Text="Image previews" Foreground="#8B949E" FontSize="11" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CategoryCardBorder}">
+                    <StackPanel>
+                        <ui:SymbolIcon Symbol="ArrowDownload24" FontSize="20" Foreground="#10B981" />
+                        <TextBlock Text="Update Cache" Foreground="#E6EDF3" FontSize="13" FontWeight="Medium" Margin="0,6,0,0" />
+                        <TextBlock Text="Windows Update files" Foreground="#8B949E" FontSize="11" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CategoryCardBorder}">
+                    <StackPanel>
+                        <ui:SymbolIcon Symbol="Globe24" FontSize="20" Foreground="#EC4899" />
+                        <TextBlock Text="Browser Cache" Foreground="#E6EDF3" FontSize="13" FontWeight="Medium" Margin="0,6,0,0" />
+                        <TextBlock Text="Chrome, Edge, Firefox" Foreground="#8B949E" FontSize="11" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CategoryCardBorder}">
+                    <StackPanel>
+                        <ui:SymbolIcon Symbol="VideoClip24" FontSize="20" Foreground="#06B6D4" />
+                        <TextBlock Text="Shader Cache" Foreground="#E6EDF3" FontSize="13" FontWeight="Medium" Margin="0,6,0,0" />
+                        <TextBlock Text="DirectX &amp; NVIDIA" Foreground="#8B949E" FontSize="11" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CategoryCardBorder}">
+                    <StackPanel>
+                        <ui:SymbolIcon Symbol="Cloud24" FontSize="20" Foreground="#F97316" />
+                        <TextBlock Text="Delivery Optimization" Foreground="#E6EDF3" FontSize="13" FontWeight="Medium" Margin="0,6,0,0" />
+                        <TextBlock Text="Update distribution" Foreground="#8B949E" FontSize="11" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CategoryCardBorder}">
+                    <StackPanel>
+                        <ui:SymbolIcon Symbol="Bug24" FontSize="20" Foreground="#EF4444" />
+                        <TextBlock Text="Crash Dumps &amp; Logs" Foreground="#E6EDF3" FontSize="13" FontWeight="Medium" Margin="0,6,0,0" />
+                        <TextBlock Text="Error reports" Foreground="#8B949E" FontSize="11" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Analyze Button -->
+            <Button x:Name="AnalyzeButton"
+                    HorizontalAlignment="Center"
+                    Padding="48,14"
+                    FontSize="16"
+                    FontWeight="SemiBold"
+                    Command="{Binding NavigateToAnalyzeCommand}"
+                    Cursor="Hand">
+                <StackPanel Orientation="Horizontal">
+                    <ui:SymbolIcon Symbol="Search24" Margin="0,0,10,0" />
+                    <TextBlock Text="Analyze System" />
+                </StackPanel>
+            </Button>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

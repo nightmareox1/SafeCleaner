@@ -1,0 +1,16 @@
+Third-Party Software Notices and Licenses
+------------------------------------------
+
+This application uses the following libraries:
+
+1. WPF-UI (MIT License)
+   https://github.com/lepoco/wpfui
+
+2. CommunityToolkit.Mvvm (MIT License)
+   https://github.com/CommunityToolkit/dotnet
+
+3. Microsoft.Extensions.Hosting (MIT License)
+   https://github.com/dotnet/runtime
+
+4. Serilog (Apache License 2.0)
+   https://github.com/serilog/serilog

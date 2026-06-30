@@ -1,0 +1,73 @@
+<Page x:Class="SafeCleaner.Views.Pages.AboutPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Title="About">
+
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="600">
+        <StackPanel>
+
+            <!-- App Icon -->
+            <Border Width="80" Height="80" CornerRadius="20"
+                    Background="#1E3A5F" HorizontalAlignment="Center" Margin="0,0,0,20">
+                <ui:SymbolIcon Symbol="Shield24" FontSize="36" Foreground="#3B82F6" HorizontalAlignment="Center" />
+            </Border>
+
+            <!-- App Name -->
+            <TextBlock Text="{Binding AppName}" FontSize="28" FontWeight="Bold"
+                       Foreground="#E6EDF3" HorizontalAlignment="Center" Margin="0,0,0,4" />
+            <TextBlock Text="{Binding Version}" Foreground="#8B949E" FontSize="14"
+                       HorizontalAlignment="Center" Margin="0,0,0,8" />
+            <TextBlock Text="{Binding Description}" Foreground="#6B7280" FontSize="13"
+                       HorizontalAlignment="Center" Margin="0,0,0,32" />
+
+            <!-- Info Cards -->
+            <Border Background="#161B22" CornerRadius="12" Padding="24,20" Margin="0,0,0,12"
+                    BorderBrush="#21262D" BorderThickness="1">
+                <StackPanel>
+                    <Grid Margin="0,0,0,12">
+                        <TextBlock Text="Developer" Foreground="#8B949E" FontSize="13" />
+                        <TextBlock Text="{Binding Developer}" Foreground="#E6EDF3" FontSize="13"
+                                   FontWeight="Medium" HorizontalAlignment="Right" />
+                    </Grid>
+                    <Separator Background="#21262D" Margin="0,0,0,12" />
+                    <Grid Margin="0,0,0,12">
+                        <TextBlock Text="License" Foreground="#8B949E" FontSize="13" />
+                        <TextBlock Text="{Binding License}" Foreground="#E6EDF3" FontSize="13"
+                                   FontWeight="Medium" HorizontalAlignment="Right" />
+                    </Grid>
+                    <Separator Background="#21262D" Margin="0,0,0,12" />
+                    <Grid>
+                        <TextBlock Text="Platform" Foreground="#8B949E" FontSize="13" />
+                        <TextBlock Text="Windows 10/11" Foreground="#E6EDF3" FontSize="13"
+                                   FontWeight="Medium" HorizontalAlignment="Right" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Privacy Policy -->
+            <Border Background="#161B22" CornerRadius="12" Padding="24,20"
+                    BorderBrush="#21262D" BorderThickness="1">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <ui:SymbolIcon Symbol="Shield24" Foreground="#10B981" Margin="0,0,8,0" />
+                        <TextBlock Text="Privacy Policy" Foreground="#E6EDF3" FontSize="14" FontWeight="SemiBold" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding PrivacyPolicy}" Foreground="#8B949E" FontSize="12"
+                               TextWrapping="Wrap" LineHeight="20" />
+                </StackPanel>
+            </Border>
+
+            <!-- Safety Badge -->
+            <Border Background="#0D3320" CornerRadius="8" Padding="16,10" Margin="0,20,0,0"
+                    HorizontalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <ui:SymbolIcon Symbol="ShieldCheckmark24" Foreground="#10B981" Margin="0,0,8,0" />
+                    <TextBlock Text="Permanent Safety — No registry modifications, no system changes"
+                               Foreground="#10B981" FontSize="12" FontWeight="Medium" />
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </Grid>
+</Page>
